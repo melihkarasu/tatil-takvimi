@@ -2,60 +2,30 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Küresel Tatil Takvimi & Köprü İzin Rehberi</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b' stroke='%2344403c' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif' font-weight='800' font-size='13' letter-spacing='-0.5'%3EMK%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Küresel Tatil Takvimi — VibeCodedApps Standalone</title>
+  <!-- Self-Hosted Local Fonts (KVKK m.9 & GDPR Art. 44 — Zero External Font CDN) -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Precompiled Tailwind CSS + MK Studio Mistral Theme -->
+  <link rel="stylesheet" href="css/tailwind.min.css">
   <link rel="stylesheet" href="css/mistral-theme.css">
   <link rel="stylesheet" href="css/app.css">
-  <style>
-    /* Mistral özel sınıfları (Tailwind CDN custom config karşılığı) */
-    :root {
-      --mistral-ink: #1c1917;
-      --mistral-slate: #78716c;
-      --mistral-stone: #a8a29e;
-      --mistral-hairline: #e7e5e4;
-      --mistral-cream: #f5f5f4;
-      --mistral-cream-deeper: #e7e5e4;
-      --mistral-cream-light: #fafaf9;
-      --mistral-beige-deep: #d6d3d1;
-      --mistral-orange: #fa520f;
-      --mistral-orange-deep: #e04400;
-      --mistral-canvas: #0f172a;
-    }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    h1, h2, h3, .font-editorial { font-family: 'Newsreader', serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .bg-mistral-cream { background-color: var(--mistral-cream); }
-    .bg-mistral-cream-light { background-color: var(--mistral-cream-light); }
-    .bg-mistral-cream-deeper { background-color: var(--mistral-cream-deeper); }
-    .text-mistral-ink { color: var(--mistral-ink); }
-    .text-mistral-slate { color: var(--mistral-slate); }
-    .text-mistral-stone { color: var(--mistral-stone); }
-    .text-mistral-orange { color: var(--mistral-orange); }
-    .border-mistral-hairline { border-color: var(--mistral-hairline); }
-    .border-mistral-beige-deep { border-color: var(--mistral-beige-deep); }
-    .border-mistral-orange { border-color: var(--mistral-orange); }
-
-    /* Kontrast onarımları: koyu tema kalıntısı sınıflar (mistral-theme.css kapsamı dışı) */
-    .text-amber-300, .text-amber-400 { color: #b45309 !important; }
-    .text-emerald-300 { color: #047857 !important; }
-    .text-white.font-black { color: #1c1917 !important; }
-    .hover\:text-white:hover { color: #fa520f !important; }
-    .holiday-row:hover { background-color: var(--mistral-cream) !important; }
-    .divide-slate-700\/60 > :not([hidden]) ~ :not([hidden]) { border-color: #e7e5e4 !important; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E2028'/%3E%3Cstop offset='100%25' stop-color='%23090A0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23bg)' stroke='%232E323E' stroke-width='1.5'/%3E%3Cpath d='M7.5 27.5V12.5H10.6L14.5 20.2L18.4 12.5H21.5V27.5H18.6V17.6L15.4 23.8H13.6L10.4 17.6V27.5H7.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M24.2 27.5V12.5H27.2V19.2L32.8 12.5H36.5L30.5 19.4L36.8 27.5H33.1L28.4 21.3L27.2 22.7V27.5H24.2Z' fill='%23FFFFFF'/%3E%3Ccircle cx='35.2' cy='9.2' r='2' fill='%23FA520F'/%3E%3C/svg%3E">
+  <script>
+    window.__VIBE_STANDALONE__ = true;
+    window.__VIBE_APP_ID__ = "tatil-takvimi";
+  </script>
+  <script src="js/vibe-runtime.js"></script>
 </head>
-<body class="p-4 sm:p-8">
-  <div class="max-w-6xl mx-auto">
-    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<body class="bg-mistral-canvas text-mistral-ink min-h-screen flex flex-col antialiased selection:bg-mistral-orange selection:text-white">
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+<div class="vibe-page-header mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-3">
-            </div>
-          <h1 class="text-3xl font-extrabold tracking-tight mt-1 text-mistral-ink flex items-center gap-2">
-            <span>📅</span> Küresel Tatil Takvimi & Köprü İzin Rehberi
-          </h1>
+            
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-mistral-orange text-[11px] font-mono font-bold">Sanat, Kültür & Takvim</span>
+          </div>
+          <div class="flex items-center gap-3.5 mt-2"><span class="vibe-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mistral-ink font-editorial">Küresel Tatil Takvimi & Köprü İzin Rehberi</h1></div>
           <p class="text-mistral-slate text-sm mt-0.5">
             100+ ülkenin resmi tatilleri, eşzamanlı çoklu ülke karşılaştırması ve uzun hafta sonu fırsatları.
           </p>
@@ -64,7 +34,7 @@
         <!-- Dışa Aktarma Butonu -->
         <div class="flex items-center gap-2">
           <button onclick="exportICS()" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-amber-500/20 flex items-center gap-2">
-            <span>📥</span> Takvime Aktar (.ics)
+            <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span> Takvime Aktar (.ics)
           </button>
         </div>
       </div>
@@ -82,9 +52,19 @@
             </p>
           </div>
 
-          <!-- Yıl Seçici (Dinamik: Güncel yıl + sonraki 2 yıl, JS ile doldurulur) -->
-          <div class="flex items-center gap-2 bg-white border border-mistral-hairline p-1 rounded-2xl shrink-0" id="year-buttons">
-            <!-- JS ile dinamik doldurulur -->
+          <!-- Yıl Seçici & Dinamik Ufuk (5 Yıl / 10 Yıl) -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <!-- Dinamik Yıl Butonları (JS ile seçili ufka göre doldurulur) -->
+            <div class="flex items-center gap-1.5 bg-white border border-mistral-hairline p-1 rounded-2xl shrink-0 max-w-full overflow-x-auto scrollbar-none" id="year-buttons">
+              <!-- JS ile dinamik doldurulur -->
+            </div>
+
+            <!-- Ufuk Seçimi: 5 Yıl / 10 Yıl -->
+            <div class="flex items-center bg-mistral-cream-light border border-mistral-hairline p-1 rounded-2xl shrink-0">
+              <span class="text-[10px] font-bold text-mistral-stone uppercase tracking-wider px-2 hidden sm:inline">Ufuk:</span>
+              <button onclick="setYearRangeSpan(5)" id="btn-span-5" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow" title="Önümüzdeki 5 yıl">5 Yıl</button>
+              <button onclick="setYearRangeSpan(10)" id="btn-span-10" class="px-2.5 py-1 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition" title="Önümüzdeki 10 yıl">10 Yıl</button>
+            </div>
           </div>
         </div>
 
@@ -116,16 +96,16 @@
       </div>
 
       <!-- 2. KÖPRÜ İZİN FIRSATLARI BÖLÜMÜ (LONG WEEKENDS & BRIDGE DAYS) -->
-      <div class="p-6 rounded-3xl bg-white from-amber-500/10   border border-amber-500/30 shadow-xl mb-8 space-y-4">
+      <div class="p-6 rounded-3xl bg-amber-50 border border-amber-200 shadow-xl mb-8 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <span class="text-2xl">🏖️</span>
+            <span class="text-2xl"><svg class="w-6 h-6 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg></span>
             <div>
               <h2 class="text-sm font-bold text-mistral-ink">Akıllı Köprü İzin ve Uzun Hafta Sonu Fırsatları</h2>
               <p class="text-mistral-slate text-xs">Az izin günü kullanarak maksimum tatil yapabileceğiniz fırsat dönemleri:</p>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-mono font-bold" id="bridge-country-badge">
+          <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-800 text-xs font-mono font-bold" id="bridge-country-badge">
             🇹🇷 Türkiye
           </span>
         </div>
@@ -139,13 +119,13 @@
       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div class="flex p-1 rounded-xl bg-white border border-mistral-hairline">
           <button onclick="setViewMode('timeline')" id="btn-view-timeline" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition flex items-center gap-1.5 shadow">
-            <span>📋</span> Birleşik Kronolojik Liste
+            <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Birleşik Kronolojik Liste
           </button>
-          <button onclick="setViewMode('matrix')" id="btn-view-matrix" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-            <span>📊</span> Ülke Sütunları
+          <button onclick="setViewMode('matrix')" id="btn-view-matrix" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-1.5">
+            <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Ülke Sütunları
           </button>
-          <button onclick="setViewMode('calendar')" id="btn-view-calendar" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-1.5">
-            <span>🗓️</span> Ay Gruplu Görünüm
+          <button onclick="setViewMode('calendar')" id="btn-view-calendar" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-1.5">
+            <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Ay Gruplu Görünüm
           </button>
         </div>
 
@@ -168,12 +148,15 @@
       <div id="tatil-toast" class="hidden fixed bottom-6 right-6 py-2.5 px-4 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shadow-2xl transition z-50"></div>
 
       <!-- İstemci Mantığı -->
-  </div>
+  </main>
 
-  <footer class="mt-16 text-center text-xs text-mistral-stone border-t border-mistral-hairline pt-6">
-    <p><a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">VibeCodedApps</a> projesinin parçası • Açık Kaynak Standalone Sürüm • Veriler: <a href="https://date.nager.at/" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">Nager.Date Public Holidays API</a></p>
+  <div class="sunset-stripe mt-auto"></div>
+  <footer class="bg-mistral-cream border-t border-mistral-beige-deep py-5 px-4 sm:px-6 text-mistral-slate text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>MK Studio · Zero-Backend Standalone Edition (Veriler yalnızca tarayıcınızda saklanır)</span>
+      <a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener noreferrer" class="hover:text-mistral-orange transition font-medium">VibeCodedApps Monorepo &rarr;</a>
+    </div>
   </footer>
-
-  <script src="js/app.js?v=20260928a"></script>
+  <script src="js/app.js?v=20261128a"></script>
 </body>
 </html>
