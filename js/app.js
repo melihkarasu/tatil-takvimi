@@ -8,7 +8,18 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
   return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
 };
 
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 const COUNTRY_FLAGS = {
+
           TR: { flag: '🇹🇷', name: 'Türkiye' },
           DE: { flag: '🇩🇪', name: 'Almanya' },
           US: { flag: '🇺🇸', name: 'Amerika Birleşik Devletleri' },
@@ -203,7 +214,7 @@ const COUNTRY_FLAGS = {
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border ${isTr ? 'border-amber-500/50 bg-amber-500/10 text-amber-800' : 'border-mistral-hairline text-mistral-ink'} text-xs font-bold shadow-sm">
                 <span>${info.flag}</span>
                 <span>${info.name}</span>
-                <button onclick="toggleCountry('${code}')" class="ml-1 text-mistral-stone hover:text-rose-400 font-bold transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                <button data-vibe-onclick="toggleCountry|t:${code}" class="ml-1 text-mistral-stone hover:text-rose-400 font-bold transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
               </span>
             `;
           }).join('');
@@ -252,7 +263,7 @@ const COUNTRY_FLAGS = {
           const years = getAvailableYears();
           container.innerHTML = years.map(y => {
             const active = (y === currentYear);
-            return `<button onclick="setYear(${y})" id="btn-year-${y}" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${active ? 'bg-amber-500 text-slate-950 transition shadow' : 'text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition'}">${y}</button>`;
+            return `<button data-vibe-onclick="setYear|n:${y}" id="btn-year-${y}" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${active ? 'bg-amber-500 text-slate-950 transition shadow' : 'text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition'}">${y}</button>`;
           }).join('');
         }
 
