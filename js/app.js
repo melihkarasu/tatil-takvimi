@@ -181,7 +181,7 @@ const COUNTRY_FLAGS = {
             allAvailableCountries = data;
 
             const select = document.getElementById('select-all-countries');
-            select.innerHTML = '<option value="">+ Başka bir ülke ekle...</option>';
+            window.vibeSetHTML(select, '<option value="">+ Başka bir ülke ekle...</option>');
             data.sort((a,b) => a.name.localeCompare(b.name)).forEach(c => {
               const info = COUNTRY_FLAGS[c.countryCode] || { flag: '' };
               const opt = new Option(`${info.flag} ${c.name} (${c.countryCode})`, c.countryCode);
@@ -207,7 +207,7 @@ const COUNTRY_FLAGS = {
 
         function renderSelectedCountryTags() {
           const container = document.getElementById('selected-countries-container');
-          container.innerHTML = selectedCountries.map(code => {
+          window.vibeSetHTML(container, selectedCountries.map(code => {
             const info = COUNTRY_FLAGS[code] || { flag: '', name: code };
             const isTr = (code === 'TR');
             return `
@@ -217,7 +217,7 @@ const COUNTRY_FLAGS = {
                 <button data-vibe-onclick="toggleCountry|t:${code}" class="ml-1 text-mistral-stone hover:text-rose-400 font-bold transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
               </span>
             `;
-          }).join('');
+          }).join(''));
 
           // Köprü tatil rozeti (ilk seçili ülke)
           const primary = selectedCountries[0] || 'TR';
@@ -261,10 +261,10 @@ const COUNTRY_FLAGS = {
           const container = document.getElementById('year-buttons');
           if (!container) return;
           const years = getAvailableYears();
-          container.innerHTML = years.map(y => {
+          window.vibeSetHTML(container, years.map(y => {
             const active = (y === currentYear);
             return `<button data-vibe-onclick="setYear|n:${y}" id="btn-year-${y}" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${active ? 'bg-amber-500 text-slate-950 transition shadow' : 'text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition'}">${y}</button>`;
-          }).join('');
+          }).join(''));
         }
 
         function setYear(yr) {
@@ -306,7 +306,8 @@ const COUNTRY_FLAGS = {
                 if (!holidaysCache[key]) {
                   const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${currentYear}/${code}`);
                   if (res.ok) {
-                    holidaysCache[key] = await res.json();
+                    const parsed = await res.json();
+                    holidaysCache[key] = Array.isArray(parsed) ? parsed : [];
                   }
                 }
               })
@@ -330,22 +331,22 @@ const COUNTRY_FLAGS = {
         function showLoading(show) {
           document.getElementById('loading-spinner').className = show ? 'py-16 text-center text-mistral-slate text-sm flex flex-col items-center gap-3' : 'hidden';
           if (show) {
-            document.getElementById('holidays-main-container').innerHTML = '';
+            document.getElementById('holidays-main-container').replaceChildren();
           }
         }
 
         // 3. Köprü Tatil Fırsatlarını Çiz
         function renderLongWeekends(list) {
           const container = document.getElementById('bridge-days-container');
-          if (!list || list.length === 0) {
-            container.innerHTML = '<div class="col-span-full text-xs text-mistral-stone">Bu yıl için uzun hafta sonu verisi bulunamadı.</div>';
+          if (!Array.isArray(list) || list.length === 0) {
+            window.vibeSetHTML(container, '<div class="col-span-full text-xs text-mistral-stone">Bu yıl için uzun hafta sonu verisi bulunamadı.</div>');
             return;
           }
 
           // En cazip 4 köprü fırsatını filtrele
           const best = list.filter(w => w.dayCount >= 3).slice(0, 4);
 
-          container.innerHTML = best.map(w => {
+          window.vibeSetHTML(container, best.map(w => {
             const start = new Date(w.startDate);
             const end = new Date(w.endDate);
             const formatD = (d) => `${d.getDate()} ${MONTH_NAMES[d.getMonth()]}`;
@@ -366,7 +367,7 @@ const COUNTRY_FLAGS = {
                 </div>
               </div>
             `;
-          }).join('');
+          }).join(''));
         }
 
         // 4. Görünüm Modlarını Çiz
@@ -377,7 +378,7 @@ const COUNTRY_FLAGS = {
           // Seçili tüm ülkelerin tatillerini birleştir
           let allHolidays = [];
           selectedCountries.forEach(code => {
-            const list = holidaysCache[`${currentYear}_${code}`] || [];
+            const list = Array.isArray(holidaysCache[`${currentYear}_${code}`]) ? holidaysCache[`${currentYear}_${code}`] : [];
             list.forEach(h => {
               allHolidays.push({ ...h, countryCode: code });
             });
@@ -410,7 +411,7 @@ const COUNTRY_FLAGS = {
 
           const dates = Object.keys(dateGroups);
 
-          container.innerHTML = `
+          window.vibeSetHTML(container, `
             <div class="rounded-3xl bg-white border border-mistral-hairline overflow-hidden shadow-xl divide-y divide-mistral-hairline">
               ${dates.map(dateStr => {
                 const dateObj = new Date(dateStr);
@@ -451,13 +452,13 @@ const COUNTRY_FLAGS = {
                 `;
               }).join('')}
             </div>
-          `;
+          `);
         }
 
         function renderMatrixView() {
           const container = document.getElementById('holidays-main-container');
 
-          container.innerHTML = `
+          window.vibeSetHTML(container, `
             <div class="grid grid-cols-1 md:grid-cols-${Math.min(4, selectedCountries.length)} gap-4 items-start">
               ${selectedCountries.map(code => {
                 const cInfo = COUNTRY_FLAGS[code] || { flag: '', name: code };
@@ -468,7 +469,7 @@ const COUNTRY_FLAGS = {
                     <div class="flex items-center justify-between pb-3 border-b border-mistral-hairline">
                       <div class="flex items-center gap-2">
                         <span class="text-2xl">${cInfo.flag}</span>
-                        <h3 class="font-black text-sm text-mistral-ink">${cInfo.name}</h3>
+                        <h3 class="font-black text-sm text-mistral-ink">${escapeHtml(cInfo.name)}</h3>
                       </div>
                       <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-mono text-xs font-bold">
                         ${list.length} Tatil
@@ -493,7 +494,7 @@ const COUNTRY_FLAGS = {
                 `;
               }).join('')}
             </div>
-          `;
+          `);
         }
 
         // Görünüm 3: Ay Gruplu Takvim Görünümü
@@ -507,7 +508,7 @@ const COUNTRY_FLAGS = {
             months[m].push(h);
           });
 
-          container.innerHTML = `
+          window.vibeSetHTML(container, `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${months.map((mList, mIdx) => {
                 mList.sort((a,b) => new Date(a.date) - new Date(b.date));
@@ -546,7 +547,7 @@ const COUNTRY_FLAGS = {
                 `;
               }).join('')}
             </div>
-          `;
+          `);
         }
 
         // 5. Takvim Dışa Aktarma (.ics / iCal Generator)
