@@ -3,6 +3,7 @@
 100+ ülkenin resmi tatilleri, eşzamanlı çoklu ülke karşılaştırması, akıllı köprü izin fırsatları ve iCal desteği.
 
 ## ✨ Özellikler
+- **Canlı Demo:** https://melihkarasu.github.io/tatil-takvimi/
 - Tamamen istemci taraflı, sunucusuz çalışma.
 - LocalStorage ile veri saklama.
 - Mistral AI tasarım diliyle optimize edilmiş arayüz.
@@ -17,7 +18,7 @@
 - **Styling:** Tailwind CSS
 - **Design System:** Mistral AI Design System
 - **Storage:** Browser LocalStorage API
-- **API Source:** [Nager.Date Public Holidays API](https://date.nager.at/) (v3 — canlı fetch, CORS destekli). Not: API'de dil parametresi yoktur; Türkçe tatil adları `localName` + gömülü çeviri sözlüğü ile istemci tarafında çözümlenir.
+- **API Source:** Nager.Date Public Holidays API v3 (date.nager.at)
 
 ## 🏆 Krediler & Açık Kaynak Teşekkürleri
 - **[OpenClaw](https://github.com/openclaw/openclaw):** Proje mimarisi ve otonom deployment.
@@ -25,7 +26,7 @@
 - **[VoltAgent / awesome-design-md](https://github.com/VoltAgent/awesome-design-md):** Mistral AI Tasarım Sistemi.
 
 ## 📜 Lisans
-MIT Lisansı altında açık kaynak olarak paylaşılmıştır.
+[MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
 
 ---
 Daha fazla açık kaynak mikro uygulama için [GitHub profilimi](https://github.com/melihkarasu) ziyaret edebilirsiniz.
@@ -36,7 +37,3 @@ Daha fazla açık kaynak mikro uygulama için [GitHub profilimi](https://github.
 ## 🧩 Proje Hakkında
 
 Bu uygulama, [VibeCodedApps](https://github.com/melihkarasu/VibeCodedApps) mikro uygulama koleksiyonunun bir parçası olarak üretilmiş açık kaynak standalone sürümdür.
-
-## Lisans
-
-Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
