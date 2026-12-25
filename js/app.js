@@ -213,8 +213,8 @@ const COUNTRY_FLAGS = {
             return `
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border ${isTr ? 'border-amber-500/50 bg-amber-500/10 text-amber-800' : 'border-mistral-hairline text-mistral-ink'} text-xs font-bold shadow-sm">
                 <span>${info.flag}</span>
-                <span>${info.name}</span>
-                <button data-vibe-onclick="toggleCountry|t:${code}" class="ml-1 text-mistral-stone hover:text-rose-400 font-bold transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                <span>${escapeHtml(info.name)}</span>
+                <button data-vibe-onclick="toggleCountry|${window.vibeEncodeToken(code)}" class="ml-1 text-mistral-stone hover:text-rose-400 font-bold transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
               </span>
             `;
           }).join(''));
@@ -441,8 +441,8 @@ const COUNTRY_FLAGS = {
                         return `
                           <div class="timeline-card">
                             <div class="timeline-card-content">
-                              <span class="text-sm shrink-0" title="${cInfo.name}">${cInfo.flag}</span>
-                              <span class="timeline-holiday-name" title="${trHolidayName(item)} (${cInfo.name})">${trHolidayName(item)}</span>
+                              <span class="text-sm shrink-0" title="${escapeHtml(cInfo.name)}">${cInfo.flag}</span>
+                              <span class="timeline-holiday-name" title="${escapeHtml(trHolidayName(item))} (${escapeHtml(cInfo.name)})">${escapeHtml(trHolidayName(item))}</span>
                             </div>
                           </div>
                         `;
@@ -482,10 +482,10 @@ const COUNTRY_FLAGS = {
                         return `
                           <div class="p-2.5 rounded-xl bg-white border border-mistral-hairline text-xs">
                             <div class="flex items-center justify-between mb-1">
-                              <span class="text-mistral-slate font-mono text-[10px]">${h.date}</span>
-                              <span class="font-bold text-mistral-ink bg-mistral-cream px-1.5 py-0.5 rounded text-[11px]">${shortWeekday(h.date)}</span>
+                              <span class="text-mistral-slate font-mono text-[10px]">${escapeHtml(h.date)}</span>
+                              <span class="font-bold text-mistral-ink bg-mistral-cream px-1.5 py-0.5 rounded text-[11px]">${escapeHtml(shortWeekday(h.date))}</span>
                             </div>
-                            <div class="font-bold text-mistral-ink">${trHolidayName(h)}</div>
+                            <div class="font-bold text-mistral-ink">${escapeHtml(trHolidayName(h))}</div>
                           </div>
                         `;
                       }).join('')}
@@ -531,7 +531,7 @@ const COUNTRY_FLAGS = {
                               <div class="p-2 rounded-xl bg-white border border-mistral-hairline flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-2 truncate">
                                   <span>${cInfo.flag}</span>
-                                  <span class="font-semibold text-mistral-ink truncate">${trHolidayName(h)}</span>
+                                  <span class="font-semibold text-mistral-ink truncate">${escapeHtml(trHolidayName(h))}</span>
                                 </div>
                                 <span class="text-right shrink-0 ml-2">
                                   <span class="block text-amber-700 font-bold font-mono text-[11px]">${d} ${MONTH_NAMES[mIdx].slice(0,3)}</span>
